@@ -4,12 +4,19 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.config import settings
 from app.db.database import engine
+from app.routers.auth import router as auth_router
+from app.routers.user import router as user_router
+
 
 app = FastAPI(
     title=settings.APP_NAME,
     description="Backend API for Manufacturing and Company Management",
     version="1.0.0",
 )
+
+
+app.include_router(user_router)
+app.include_router(auth_router)
 
 
 @app.get("/")
